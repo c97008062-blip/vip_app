@@ -21,9 +21,7 @@ class MainActivity : AppCompatActivity() {
         
         val title = TextView(this).apply { text = "YASSIN VIP PANEL"; textSize = 24f }
         
-        // خانة إدخال الـ IP
         val ipInput = EditText(this).apply { hint = "أدخل IP السيرفر (مثال: 192.168.1.5)" }
-        // خانة إدخال الكود
         val keyInput = EditText(this).apply { hint = "أدخل كود التفعيل" }
         
         val btn = Button(this).apply { text = "تفعيل" }
@@ -53,7 +51,7 @@ class MainActivity : AppCompatActivity() {
                     val conn = url.openConnection() as HttpURLConnection
                     conn.requestMethod = "POST"
                     conn.doOutput = true
-                    conn.connectTimeout = 5000 // مهلة 5 ثواني
+                    conn.connectTimeout = 5000 
                     conn.setRequestProperty("Content-Type", "application/json")
                     
                     val jsonInput = JSONObject().apply { put("key", key) }
